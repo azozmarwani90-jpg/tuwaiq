@@ -1,52 +1,38 @@
-# Alinma AI Financial Coach
+# بنك الإنماء | المستشار المالي الذكي
 
-A premium, production-ready static banking demo inspired by modern Islamic banking design language. It includes an Arabic RTL dashboard, financial analytics, mock Saudi banking data, a local Developer Settings page, and an OpenAI-powered AI financial coach.
+واجهة مصرفية عربية RTL مستوحاة من تجربة بنك الإنماء الرقمية، مصممة لتبدو كمنصة مصرفية حقيقية مع مستشار مالي ذكي مدمج داخل لوحة الحساب.
 
-## Features
+## المزايا
 
-- Dark and light modes
-- Arabic RTL banking dashboard
-- Current balance, savings, income, spending, subscriptions, and predictions
-- Recent Saudi merchant transactions
-- Smart alerts, budget planning, subscription detection, and savings goals
-- Chart.js analytics for monthly spending, income vs expenses, categories, and AI score
-- Financial Health Score calculation
-- AI chat section titled `المستشار المالي الذكي`
-- OpenAI Chat Completions API integration
-- LocalStorage API key storage for demo purposes
-- PDF report export
-- Fully responsive mobile banking layout
+- تصميم مصرفي فاخر بألوان بني وذهبي وبيج فاتح.
+- صفحة رئيسية للحساب، الرصيد، الادخار، آخر العمليات، والإجراءات السريعة.
+- لوحة مؤشرات تشمل الدخل الشهري، المصروفات، الادخار، والصحة المالية.
+- 30 عملية مصرفية سعودية واقعية.
+- رسوم Chart.js للمصروف الشهري، التصنيفات، والدخل مقابل المصروف.
+- بطاقة محادثة بعنوان `المستشار المالي الذكي`.
+- أسئلة مقترحة وإدخال رسائل مع مؤشر كتابة.
+- تكامل OpenAI Chat Completions API من ملف JavaScript فقط.
 
-## OpenAI setup
+## إعداد OpenAI
 
-Open `Developer Settings` in the app and paste an OpenAI API key. The key is stored in browser local storage for demo purposes only.
-
-The default code intentionally leaves:
+ضع المفتاح في المتغير الوحيد المخصص للمفتاح داخل `app.js`:
 
 ```js
-const OPENAI_API_KEY = "";
+const OPENAI_API_KEY = "PASTE_API_KEY_HERE";
 ```
 
-The AI endpoint used by the app is:
+لا توجد صفحة إعدادات ولا حقل لإدخال المفتاح داخل الواجهة.
 
-```txt
-https://api.openai.com/v1/chat/completions
-```
+## التشغيل
 
-## Run locally
-
-Open `index.html` in a browser, or serve the folder with any static server.
+يمكن فتح `index.html` مباشرة في المتصفح، أو تشغيل مجلد المشروع عبر خادم ملفات ثابت:
 
 ```powershell
 python -m http.server 5173
 ```
 
-Then open:
+ثم افتح:
 
 ```txt
 http://localhost:5173
 ```
-
-## Security note
-
-This is a frontend-only hackathon demo. In production, OpenAI API requests should be proxied through a backend service so keys are never exposed to browsers.

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alinma AI Financial Coach</title>
+    <meta
+      name="description"
+      content="Premium Arabic banking dashboard with AI financial coaching, analytics, and OpenAI integration."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="app-shell">
+      <aside class="sidebar glass-panel">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div>
+            <p class="brand-kicker">Alinma</p>
+            <h1>AI Financial Coach</h1>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Main navigation">
+          <a href="#dashboard" class="nav-item active">
+            <span>الرئيسية</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a href="#coach" class="nav-item">
+            <span>المستشار الذكي</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a href="#analytics" class="nav-item">
+            <span>التحليلات</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a href="#settings" class="nav-item">
+            <span>Developer Settings</span>
+            <span class="nav-dot"></span>
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="mini-label">Financial Health</span>
+          <strong id="sideScore">86/100</strong>
+          <div class="score-track"><span id="sideScoreBar"></span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">الخدمات المصرفية الذكية</p>
+            <h2>مرحباً، عبدالعزيز</h2>
+          </div>
+          <div class="top-actions">
+            <button id="themeToggle" class="icon-button" title="تبديل الوضع">
+              <span>◐</span>
+            </button>
+            <button id="exportPdf" class="premium-button">تصدير التقرير PDF</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="hero-grid">
+          <article class="balance-card glass-panel">
+            <div class="card-head">
+              <span>الرصيد الحالي</span>
+              <span class="status-pill">نشط</span>
+            </div>
+            <strong id="balanceValue">42,680 ريال</strong>
+            <p>توقع نهاية الشهر: <span id="predictionValue">31,450 ريال</span></p>
+            <div class="card-number">**** 9358</div>
+          </article>
+
+          <div class="metric-grid">
+            <article class="metric-card glass-panel">
+              <span>الادخار</span>
+              <strong id="savingsValue">18,900 ريال</strong>
+              <small>+12٪ عن الشهر السابق</small>
+            </article>
+            <article class="metric-card glass-panel">
+              <span>مصروفات الشهر</span>
+              <strong id="spendingValue">9,740 ريال</strong>
+              <small class="warning">تنبيه: أعلى من الميزانية</small>
+            </article>
+            <article class="metric-card glass-panel">
+              <span>الدخل</span>
+              <strong id="incomeValue">25,600 ريال</strong>
+              <small>دخل مستقر</small>
+            </article>
+            <article class="metric-card glass-panel">
+              <span>الاشتراكات</span>
+              <strong id="subscriptionsValue">210 ريال</strong>
+              <small>4 خدمات متكررة</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="split-layout">
+          <article class="glass-panel transactions-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">الحركات الأخيرة</p>
+                <h3>Recent Transactions</h3>
+              </div>
+              <span class="status-pill">محدث الآن</span>
+            </div>
+            <div id="transactionsList" class="transactions-list"></div>
+          </article>
+
+          <article class="glass-panel alerts-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Smart alerts</p>
+                <h3>تنبيهات ذكية</h3>
+              </div>
+            </div>
+            <div id="alertsList" class="alerts-list"></div>
+          </article>
+        </section>
+
+        <section id="analytics" class="analytics-grid">
+          <article class="chart-panel glass-panel">
+            <h3>Monthly Spending</h3>
+            <canvas id="monthlySpendingChart"></canvas>
+          </article>
+          <article class="chart-panel glass-panel">
+            <h3>Income vs Expenses</h3>
+            <canvas id="incomeExpenseChart"></canvas>
+          </article>
+          <article class="chart-panel glass-panel">
+            <h3>Category Distribution</h3>
+            <canvas id="categoryChart"></canvas>
+          </article>
+          <article class="chart-panel glass-panel score-panel">
+            <div>
+              <h3>AI Score</h3>
+              <p id="healthText">Financial Health: 86/100</p>
+            </div>
+            <canvas id="scoreChart"></canvas>
+          </article>
+        </section>
+
+        <section class="planning-grid">
+          <article class="glass-panel goal-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Savings Progress</p>
+                <h3>هدف الادخار</h3>
+              </div>
+              <strong>73٪</strong>
+            </div>
+            <div class="goal-track"><span></span></div>
+            <p>متبقي 6,800 ريال للوصول إلى هدف صندوق الطوارئ.</p>
+          </article>
+          <article class="glass-panel goal-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Budget planning</p>
+                <h3>خطة الميزانية</h3>
+              </div>
+              <strong>4 بنود</strong>
+            </div>
+            <div id="budgetList" class="budget-list"></div>
+          </article>
+        </section>
+
+        <section id="coach" class="coach-panel glass-panel">
+          <div class="coach-header">
+            <div>
+              <p class="eyebrow">OpenAI-powered banking assistant</p>
+              <h3>المستشار المالي الذكي</h3>
+              <p>
+                يحلل الحركات السابقة، يكتشف المصاريف غير الضرورية، يتوقع التدفق النقدي،
+                ويقترح فرصاً ذكية للادخار والاستثمار.
+              </p>
+            </div>
+            <div class="coach-badge">GPT API</div>
+          </div>
+
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+          <form id="coachForm" class="chat-form">
+            <input
+              id="coachInput"
+              type="text"
+              autocomplete="off"
+              placeholder="اسأل عن مصروفاتك، اشتراكاتك، أو توقع الرصيد نهاية الشهر..."
+            />
+            <button class="premium-button" type="submit">إرسال</button>
+          </form>
+        </section>
+
+        <section id="settings" class="settings-panel glass-panel">
+          <div>
+            <p class="eyebrow">Developer Settings</p>
+            <h3>إعدادات المطور</h3>
+            <p>احفظ مفتاح OpenAI محلياً للعرض التجريبي. لا يوجد خادم خلفي في هذا المشروع.</p>
+          </div>
+          <label for="apiKeyInput">OpenAI API Key</label>
+          <div class="settings-row">
+            <input id="apiKeyInput" type="password" placeholder="sk-........................................" />
+            <button id="saveKey" class="premium-button" type="button">حفظ</button>
+          </div>
+          <small id="settingsStatus">OPENAI_API_KEY = ""</small>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

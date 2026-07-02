@@ -382,32 +382,53 @@ button {
   position: sticky;
   top: 94px;
   display: grid;
-  gap: 16px;
+  gap: 18px;
+  border-color: rgba(107, 75, 62, 0.18);
+  background: #ffffff;
+  box-shadow: 0 24px 54px rgba(79, 53, 43, 0.16);
 }
 
 .advisor-header {
   align-items: flex-start;
+  margin: -6px -6px 0;
+  padding: 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fffaf3, #f7efe3);
+  border: 1px solid rgba(198, 161, 91, 0.28);
 }
 
 .advisor-header h2 {
-  margin: 8px 0 6px;
+  margin: 8px 0 8px;
   color: var(--brown-dark);
-  font-size: 1.65rem;
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  line-height: 1.15;
+  font-weight: 900;
+}
+
+.advisor-header p {
+  max-width: 36rem;
+  margin: 0;
+  color: #5f5149;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 .suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .suggestions button {
-  border: 1px solid rgba(198, 161, 91, 0.36);
-  border-radius: 999px;
+  min-height: 46px;
+  border: 1px solid rgba(107, 75, 62, 0.2);
+  border-radius: 16px;
   padding: 9px 12px;
-  color: var(--brown);
+  color: var(--brown-dark);
+  font-size: 0.94rem;
   font-weight: 800;
   background: #fffaf3;
+  box-shadow: 0 8px 18px rgba(107, 75, 62, 0.06);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -418,26 +439,30 @@ button {
   display: grid;
   align-content: start;
   gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--line);
+  padding: 18px;
+  border: 1px solid rgba(107, 75, 62, 0.18);
   border-radius: 24px;
-  background: linear-gradient(180deg, #fffdf9, #fbf3e8);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 250, 243, 0.94)),
+    #fffaf3;
 }
 
 .message {
-  max-width: 86%;
-  padding: 13px 15px;
+  max-width: 90%;
+  padding: 15px 17px;
   border-radius: 20px;
   white-space: pre-wrap;
-  line-height: 1.8;
+  line-height: 1.9;
+  font-size: 1rem;
   animation: riseIn 0.22s ease both;
 }
 
 .message.assistant {
   justify-self: start;
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(107, 75, 62, 0.16);
   background: var(--white);
+  box-shadow: 0 10px 24px rgba(107, 75, 62, 0.08);
 }
 
 .message.user {
@@ -469,10 +494,11 @@ button {
 }
 
 .chat-form {
-  border: 1px solid var(--line);
+  border: 1px solid rgba(107, 75, 62, 0.2);
   border-radius: 22px;
   padding: 8px;
   background: var(--white);
+  box-shadow: 0 12px 26px rgba(107, 75, 62, 0.08);
 }
 
 .chat-form input {
@@ -483,6 +509,11 @@ button {
   padding: 0 12px;
   color: var(--ink);
   background: transparent;
+  font-size: 1rem;
+}
+
+.chat-form input::placeholder {
+  color: #8b7b70;
 }
 
 .chat-form button {
@@ -493,6 +524,7 @@ button {
   color: var(--white);
   font-weight: 900;
   background: var(--brown);
+  box-shadow: 0 10px 20px rgba(107, 75, 62, 0.18);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -587,6 +619,10 @@ button {
 
   .chat-form {
     display: grid;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
   }
 
   .chat-form button {

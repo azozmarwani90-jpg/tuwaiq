@@ -133,13 +133,9 @@ button {
 }
 
 .welcome-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
-  align-items: stretch;
-  gap: 22px;
+  margin-bottom: 20px;
 }
 
-.welcome-copy,
 .premium-card,
 .summary-card,
 .chart-card,
@@ -151,26 +147,6 @@ button {
   box-shadow: var(--shadow);
 }
 
-.welcome-copy {
-  min-height: 294px;
-  padding: clamp(24px, 5vw, 54px);
-  display: grid;
-  align-content: center;
-  overflow: hidden;
-  position: relative;
-}
-
-.welcome-copy::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 26px;
-  bottom: 24px;
-  width: 180px;
-  height: 180px;
-  border: 1px solid rgba(198, 161, 91, 0.2);
-  border-radius: 50%;
-}
-
 .section-kicker,
 .card-heading span {
   margin: 0;
@@ -179,15 +155,6 @@ button {
   font-weight: 900;
 }
 
-.welcome-copy h1 {
-  max-width: 680px;
-  margin: 10px 0 12px;
-  color: var(--brown-dark);
-  font-size: clamp(2.1rem, 5vw, 4.5rem);
-  line-height: 1.08;
-}
-
-.welcome-copy p:last-child,
 .advisor-header p,
 .summary-card small,
 .iban-row,
@@ -562,8 +529,7 @@ button {
     display: block;
   }
 
-  .dashboard-grid,
-  .welcome-section {
+  .dashboard-grid {
     grid-template-columns: 1fr;
   }
 
@@ -593,7 +559,6 @@ button {
     display: none;
   }
 
-  .welcome-copy,
   .balance-card,
   .summary-card,
   .chart-card,
